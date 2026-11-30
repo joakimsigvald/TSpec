@@ -17,21 +17,22 @@
 		<PackageProjectUrl>https://github.com/joakimsigvald/TSpec</PackageProjectUrl>
 		<RepositoryUrl>https://github.com/joakimsigvald/TSpec.git</RepositoryUrl>
 		<RepositoryType>git</RepositoryType>
-		<PackageVersion>5.8.2</PackageVersion>
+		<PackageVersion>5.8.3</PackageVersion>
 		<PackageReadmeFile>README.md</PackageReadmeFile>
 		<PackageLicenseExpression>MIT</PackageLicenseExpression>
 		<PackageIcon>icon.png</PackageIcon>
 		<PackageReleaseNotes>
-			CHANGED
-			* The README of _specification/ drops its All row and rounds counts from 95 up to two significant digits (~150), so concurrent spec PRs rarely conflict in it; existing READMEs change on their next green run
+			FIXED
+			* The analyzer loads again on SDKs before 10.0.4xx, which refused it with CS9057 since 5.4.1: it is built against Roslyn 4.11 again
+			* Depends on xunit.v3 4.0.0 or later, so a project pinned to an earlier 4.0.x than 4.0.3 restores again (NU1608)
 		</PackageReleaseNotes>
 		<GenerateDocumentationFile>True</GenerateDocumentationFile>
 		<EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
 	</PropertyGroup>
 	<ItemGroup>
 		<PackageReference Include="Castle.Core" Version="5.2.1" />
-		<PackageReference Include="xunit.v3.extensibility.core" Version="4.0.3" />
-		<PackageReference Include="xunit.v3.assert" Version="4.0.3" />
+		<PackageReference Include="xunit.v3.extensibility.core" Version="4.0.0" />
+		<PackageReference Include="xunit.v3.assert" Version="4.0.0" />
 		<None Include="..\README.md" Pack="true" PackagePath="\" />
 		<None Include="..\agent-reference.md" Pack="true" PackagePath="\" />
 		<None Include="..\icon.png" Pack="true" PackagePath="\" />

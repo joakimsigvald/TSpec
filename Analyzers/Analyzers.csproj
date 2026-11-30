@@ -15,7 +15,8 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="5.9.0" PrivateAssets="all" />
+		<!-- A compiler refuses an analyzer built against a newer Roslyn than its own (CS9057): keep this at 4.11, whatever the rest of the solution uses -->
+		<PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="4.11.0" PrivateAssets="all" />
 	</ItemGroup>
 
 </Project>
