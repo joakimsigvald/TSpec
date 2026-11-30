@@ -57,17 +57,30 @@ public class WhenRenderIndex : Spec
     /// <summary>
     /// One row per file: the file as a link, and how many acts, cases and requirements it holds,
     /// each counted as the file shows them — a theory once, a requirement every branch repeats once
-    /// where it is listed, a nested given at each heading it takes. The last row sums them all, in
-    /// italics so it reads as a different kind of row.
+    /// where it is listed, a nested given at each heading it takes.
     /// </summary>
     [Fact]
-    public void ThenTableOneRowPerFileAndOneForAll()
+    public void ThenTableOneRowPerFile()
         => Index(TwoFolders()).Does().Contain(
             "| Specification           | When | Given | Then |\n"
             + "|-------------------------|-----:|------:|-----:|\n"
             + "| [Bookings](Bookings.md) |    1 |     0 |    1 |\n"
             + "| [Rooms](Rooms.md)       |    2 |     2 |    4 |\n"
-            + "| *All*                   |  *3* |   *2* |  *5* |\n");
+            + "\n");
+
+    /// <summary>A pull request adding a few specs to a large page then leaves its row as it was.</summary>
+    [Theory]
+    [InlineData(94, "94")]
+    [InlineData(95, "~100")]
+    [InlineData(145, "~150")]
+    [InlineData(1549, "~1500")]
+    public void ThenRoundACountFromNinetyFiveToTwoSignificantDigits(int count, string shown)
+        => IndexTableSegment.Count(count).Is(shown);
+
+    [Fact]
+    public void GivenAFileOfMoreThanOneHundredRequirements_ThenRoundItsCount()
+        => Index([.. Enumerable.Range(0, 147).Select(i => In("MyHotel.Spec.Rooms", "WhenGetRoom", "", $"Then{i}"))])
+            .Does().Contain("| [Rooms](Rooms.md) |    1 |     0 | ~150 |");
 
     [Fact]
     public void GivenANestedGiven_ThenCountEachHeading()
