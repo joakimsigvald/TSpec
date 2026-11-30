@@ -4,9 +4,8 @@
 
 The domain rules of My Hotel: rooms, bookings and booking numbers, behind ports for storage. Communicate with Data sources and integrations via ports that it owns, not direct dependencies.
 
-| Specification           | When | Given |  Then |
-|-------------------------|-----:|------:|------:|
-| [Bookings](Bookings.md) |   20 |    75 |    99 |
-| [Rooms](Rooms.md)       |   22 |    39 |    49 |
-| *All*                   | *42* | *114* | *148* |
+| Specification           | When | Given | Then |
+|-------------------------|-----:|------:|-----:|
+| [Bookings](Bookings.md) |   20 |    75 | ~100 |
+| [Rooms](Rooms.md)       |   22 |    39 |   49 |
 
