@@ -68,7 +68,6 @@ public class WhenDrawTheProjects : Spec
                 Entry
                 Hotel --> Entry
                 Entry --> Contract
-                classDef spec fill:none,stroke-dasharray:4 3,opacity:0.8
             ```
             """.ReplaceLineEndings("\n"));
 
@@ -92,7 +91,6 @@ public class WhenDrawTheProjects : Spec
                 Entry
                 Hotel --> Entry
                 Hotel --> _Other_Query
-                classDef spec fill:none,stroke-dasharray:4 3,opacity:0.8
             ```
             """.ReplaceLineEndings("\n"));
 

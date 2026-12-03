@@ -18,7 +18,9 @@ internal static class ProjectDiagram
         => $"```mermaid\nflowchart TD\n{string.Concat(LinesOf(nodes).Select(line => $"    {line}\n"))}```";
 
     private static IEnumerable<string> LinesOf(IReadOnlyList<Node> nodes)
-        => [.. nodes.Select(Declaration), .. nodes.SelectMany(Edges), .. nodes.SelectMany(Link), SpecStyle];
+        => [.. nodes.Select(Declaration), .. nodes.SelectMany(Edges), .. nodes.SelectMany(Link), .. StyleOf(nodes)];
+
+    private static IEnumerable<string> StyleOf(IReadOnlyList<Node> nodes) => nodes.Any(node => node.IsSpec) ? [SpecStyle] : [];
 
     private static string Declaration(Node node) => node.IsSpec ? $"{Shape(node)}:::spec" : Shape(node);
 
