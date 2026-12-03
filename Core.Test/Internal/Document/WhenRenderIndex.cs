@@ -82,6 +82,13 @@ public class WhenRenderIndex : Spec
         => Index([.. Enumerable.Range(0, 147).Select(i => In("MyHotel.Spec.Rooms", "WhenGetRoom", "", $"Then{i}"))])
             .Does().Contain("| [Rooms](Rooms.md) |    1 |     0 | ~150 |");
 
+    /// <summary>The index then changes only when a file is added, removed or renamed.</summary>
+    [Fact]
+    public void GivenWithoutCounts_ThenListTheFiles()
+        => DocumentRenderer.Render(_myHotel, "MyHotel.Spec", TwoFolders(), withCounts: false)
+            .Single(file => file.Name == "README").Content
+            .Does().EndWith("-->\n\n- [Bookings](Bookings.md)\n- [Rooms](Rooms.md)\n\n");
+
     [Fact]
     public void GivenANestedGiven_ThenCountEachHeading()
         => Index(

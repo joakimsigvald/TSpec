@@ -31,7 +31,7 @@ internal sealed record IndexTableSegment(IReadOnlyList<Document> Documents) : Do
     }
 
     private static string[] Row(Document document) => [
-        $"[{document.Name}]({SpecificationFile.FileNameOf(document.Name)})",
+        SpecificationFile.LinkTo(document.Name),
         Count(document.Whens), Count(document.Givens), Count(document.Thens)];
 
     internal static string Count(int count)

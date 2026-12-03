@@ -34,6 +34,15 @@ public class WhenPrepareSpecification : Spec
             .Render([_atRoot]).Documents().Single().Content.Does().Contain("# My Hotel").and.Contain("Version 0.1.0");
     }
 
+    [Fact]
+    public void GivenWithoutCounts_ThenRenderTheIndexWithout()
+    {
+        using var project = new TempProject("MyHotel.Spec", DepsJson.MyHotelSpec);
+        PendingSpecification.Prepare("MyHotel.Spec", project.BaseDirectory, withCounts: false)!
+            .Render([_inRooms]).Single(file => file.Name == "README").Content
+            .Does().EndWith("-->\n\n- [Rooms](Rooms.md)\n\n");
+    }
+
     /// <summary>
     /// The header states the subject's version and nothing more. The document renders what the
     /// tests claim, so what it has to stay in step with is the tests — and the body already says

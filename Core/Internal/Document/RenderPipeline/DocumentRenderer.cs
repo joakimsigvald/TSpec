@@ -15,14 +15,14 @@ internal static class DocumentRenderer
     /// The README first, being the one to open first; then the folders' files, by name.
     internal static IReadOnlyList<SpecificationFile> Render(
         SpecificationSubject subject, string specAssemblyName,
-        IEnumerable<SpecificationEntry> entries, string? sourceRoot = null)
+        IEnumerable<SpecificationEntry> entries, string? sourceRoot = null, bool withCounts = true)
     {
         Requirement[] requirements = [.. Requirement.From(entries)];
         var documents = Document.Of(subject.Name, specAssemblyName, requirements, sourceRoot, linkBase: "../");
         if (documents.Count == 0)
             return [];
         return [
-            new(IndexRenderer.Name, IndexRenderer.Render(subject, specAssemblyName, requirements, documents)),
+            new(IndexRenderer.Name, IndexRenderer.Render(subject, specAssemblyName, requirements, documents, withCounts)),
             .. documents.Select(document => new SpecificationFile(document.Name, document.Layout(subject.Version).Render()))];
     }
 

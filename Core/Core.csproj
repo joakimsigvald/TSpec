@@ -17,13 +17,13 @@
 		<PackageProjectUrl>https://github.com/joakimsigvald/TSpec</PackageProjectUrl>
 		<RepositoryUrl>https://github.com/joakimsigvald/TSpec.git</RepositoryUrl>
 		<RepositoryType>git</RepositoryType>
-		<PackageVersion>5.8.4</PackageVersion>
+		<PackageVersion>5.8.5</PackageVersion>
 		<PackageReadmeFile>README.md</PackageReadmeFile>
 		<PackageLicenseExpression>MIT</PackageLicenseExpression>
 		<PackageIcon>icon.png</PackageIcon>
 		<PackageReleaseNotes>
-			CHANGED
-			* The architecture page links a spec project that has a _specification/ folder, even before a run writes its README, so the README can be git-ignored and the page still matches in CI
+			NEW
+			* The README can leave out its counts and only list the files, so pull requests side by side rarely conflict in it: enable `internal sealed class Specification() : SpecificationDocument(withCounts: false);` instead of SpecificationDocument
 		</PackageReleaseNotes>
 		<GenerateDocumentationFile>True</GenerateDocumentationFile>
 		<EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>

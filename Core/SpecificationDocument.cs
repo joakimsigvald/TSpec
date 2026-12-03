@@ -8,13 +8,15 @@ namespace TSpec;
 /// for what sits at the root, in a _specification folder. Enable it with one line in the spec project:
 /// <code>[assembly: AssemblyFixture(typeof(SpecificationDocument))]</code>
 /// The files are written to the spec project's source directory when the test run ends.
-/// A project without that line behaves exactly as before.
+/// A project without that line behaves exactly as before. To leave the counts out of the README,
+/// enable a class of your own instead:
+/// <code>internal sealed class Specification() : SpecificationDocument(withCounts: false);</code>
 /// </summary>
 /// <remarks>
 /// Everything the document depends on is resolved when the fixture is constructed, before any
 /// test runs, so a misconfigured project fails at the start of the run rather than after it.
 /// </remarks>
-public sealed class SpecificationDocument : IDisposable
+public class SpecificationDocument : IDisposable
 {
     internal const string FolderName = "_specification";
 
@@ -29,11 +31,16 @@ public sealed class SpecificationDocument : IDisposable
     /// output path cannot be, nothing is collected and the reason is reported: the specification
     /// is a by-product of the run and no test claims it, so nothing fails over it.
     /// </summary>
-    public SpecificationDocument()
+    public SpecificationDocument() : this(withCounts: true) { }
+
+    /// <inheritdoc cref="SpecificationDocument()"/>
+    /// <param name="withCounts">Whether the README counts what each file holds. Without counts it lists the
+    /// files, and changes only when one is added, removed or renamed</param>
+    protected SpecificationDocument(bool withCounts)
     {
-        _specAssembly = CompleteRun.SpecAssemblyDeclaring(typeof(SpecificationDocument));
+        _specAssembly = CompleteRun.SpecAssemblyDeclaring(GetType());
         _specification = PendingSpecification.Prepare(
-            ReadName(_specAssembly), AppContext.BaseDirectory, SpecClasses.SourcesOf(_specAssembly));
+            ReadName(_specAssembly), AppContext.BaseDirectory, SpecClasses.SourcesOf(_specAssembly), withCounts);
         CompleteRun.Begin(Written, located: _specification is not null);
     }
 

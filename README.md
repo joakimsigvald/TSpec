@@ -956,8 +956,15 @@ If someone changed the tests without regenerating, that fails, and the diff is t
 A file for a new folder is untracked and `git diff` does not see it; `git status --porcelain` does.
 
 The README's counts change with nearly every new spec, so pull requests made side by side conflict in it.
-To avoid that, git-ignore it with `**/_specification/README.md`: every green run still writes it, and the
-check covers the other files.
+To avoid that, enable a class of your own that leaves them out:
+
+```csharp
+[assembly: AssemblyFixture(typeof(Specification))]
+
+internal sealed class Specification() : SpecificationDocument(withCounts: false);
+```
+
+The README then lists the files, and changes only when one is added, removed or renamed.
 
 ## 7. Architecture
 

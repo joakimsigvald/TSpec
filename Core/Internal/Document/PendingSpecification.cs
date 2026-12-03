@@ -10,7 +10,7 @@ namespace TSpec.Internal.Document;
 /// collected during the run.
 /// </summary>
 internal sealed record PendingSpecification(
-    string Directory, SpecificationSubject Subject, string SpecAssemblyName)
+    string Directory, SpecificationSubject Subject, string SpecAssemblyName, bool WithCounts)
 {
     /// <summary>
     /// None where the spec project's directory cannot be located, which is not a claim any test
@@ -19,13 +19,14 @@ internal sealed record PendingSpecification(
     /// own source files say which project directory to write into.
     /// </summary>
     internal static PendingSpecification? Prepare(
-        string specAssemblyName, string baseDirectory, IReadOnlyCollection<string>? specSources = null)
+        string specAssemblyName, string baseDirectory, IReadOnlyCollection<string>? specSources = null,
+        bool withCounts = true)
     {
         var references = ProjectReferences.Read(baseDirectory, specAssemblyName);
         var subject = SpecificationSubject.Resolve(specAssemblyName, references);
         subject = subject with { Description = SubjectDescription.Of(subject.Name) };
         return ProjectDirectory.TryLocate(specSources ?? [], baseDirectory, out var directory)
-            ? new(Path.Combine(directory, SpecificationDocument.FolderName), subject, specAssemblyName)
+            ? new(Path.Combine(directory, SpecificationDocument.FolderName), subject, specAssemblyName, withCounts)
             : null;
     }
 
@@ -33,7 +34,7 @@ internal sealed record PendingSpecification(
     internal string SourceRoot => Path.GetDirectoryName(Directory)!;
 
     internal IReadOnlyList<SpecificationFile> Render(IEnumerable<SpecificationEntry> entries)
-        => DocumentRenderer.Render(Subject, SpecAssemblyName, entries, SourceRoot);
+        => DocumentRenderer.Render(Subject, SpecAssemblyName, entries, SourceRoot, WithCounts);
 
     /// <summary>
     /// A full run replaces the folder's contents, so a file from an earlier run — a folder since
