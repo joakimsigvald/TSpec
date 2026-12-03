@@ -955,6 +955,10 @@ dotnet test && git diff --exit-code -- "**/_specification/*.md"
 If someone changed the tests without regenerating, that fails, and the diff is the error message.
 A file for a new folder is untracked and `git diff` does not see it; `git status --porcelain` does.
 
+The README's counts change with nearly every new spec, so pull requests made side by side conflict in it.
+To avoid that, git-ignore it with `**/_specification/README.md`: every green run still writes it, and the
+check covers the other files.
+
 ## 7. Architecture
 
 Architecture tests — on the projects of the solution and their references, and on the code inside them —

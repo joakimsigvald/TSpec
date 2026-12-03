@@ -25,6 +25,18 @@ clean full run writes `_specification.md` to the spec project: a diagram of the 
 their references, each linked to its specification where it has one, and the architecture tests below it.
 Only `Spec` classes count, so derive the test classes from `Spec`.
 
+To leave the spec projects out of the diagram, enable a class of your own in its place:
+
+```csharp
+[assembly: AssemblyFixture(typeof(Architecture))]
+
+public sealed class Architecture() : ArchitectureDocument(withSpecProjects: false);
+```
+
+The diagram then draws the projects the specs are written for, those nothing references, and what they
+reach. A project only spec projects reference, such as another solution's host that prepares test data,
+is left out with them.
+
 Group these rules in folders by architecture domain — `Naming`, `Layout`, `Sizes` — not by the code they
 read: a rule reads every project, so there is no part of the source for its folder to mirror. The
 architecture page heads each folder and links each rule's class to its file.

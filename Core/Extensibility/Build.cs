@@ -2,7 +2,6 @@ using System.Diagnostics.CodeAnalysis;
 using System.Reflection.Metadata;
 using TSpec.Architecture;
 using TSpec.Internal.Document;
-using TSpec.Internal.Document.RenderPipeline;
 
 namespace TSpec.Extensibility;
 
@@ -60,17 +59,16 @@ public static class Build
     }
 
     /// <summary>
-    /// Finds the index of the specification a spec project of the build writes, where it has written one
+    /// Finds the index of the specification a spec project of the build writes, where it has a specification:
+    /// a git-ignored index is found before a run writes it
     /// </summary>
     /// <param name="assemblyName">The spec project's assembly name</param>
     /// <param name="index">The index's path</param>
-    /// <returns>Whether the project's folder holds the index</returns>
+    /// <returns>Whether the project's folder holds a _specification/ folder</returns>
     public static bool TryFindSpecificationIndex(string assemblyName, [NotNullWhen(true)] out string? index)
     {
-        index = ProjectFolder.TryFind(assemblyName, out var folder)
-            ? Path.Combine(folder, SpecificationDocument.FolderName, $"{IndexRenderer.Name}.md")
-            : null;
-        return File.Exists(index);
+        index = null;
+        return ProjectFolder.TryFind(assemblyName, out var folder) && SpecificationIndex.TryFindIn(folder, out index);
     }
 
     /// <summary>

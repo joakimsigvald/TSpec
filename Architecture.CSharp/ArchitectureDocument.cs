@@ -8,22 +8,35 @@ namespace TSpec.Architecture.CSharp;
 /// was built with and their references, as a graph, and the architecture tests below it. Enable it with
 /// one line in the spec project:
 /// <code>[assembly: AssemblyFixture(typeof(TSpec.Architecture.CSharp.ArchitectureDocument))]</code>
-/// Only a run in which every test of a <see cref="Spec"/> class passed rewrites it.
+/// Only a run in which every test of a <see cref="Spec"/> class passed rewrites it. To leave the spec projects
+/// out of the graph, enable a class of your own instead:
+/// <code>public sealed class Architecture() : ArchitectureDocument(withSpecProjects: false);</code>
 /// </summary>
-public sealed class ArchitectureDocument : SpecificationPage
+public class ArchitectureDocument : SpecificationPage
 {
     private const string FileName = "_specification.md";
+
+    private readonly bool _withSpecProjects;
 
     /// <summary>
     /// Locates the spec project, or reports why it could not
     /// </summary>
-    public ArchitectureDocument() : base(FileName) { }
+    public ArchitectureDocument() : this(withSpecProjects: true) { }
+
+    /// <summary>
+    /// Locates the spec project, or reports why it could not
+    /// </summary>
+    /// <param name="withSpecProjects">Whether the graph draws the spec projects. Without them it draws the
+    /// projects the specs are written for, those nothing references, and what they reach: not a project only
+    /// spec projects reference</param>
+    protected ArchitectureDocument(bool withSpecProjects) : base(FileName) => _withSpecProjects = withSpecProjects;
 
     /// <inheritdoc/>
-    protected override string Subject => SubjectOf(Source.Projects, SpecAssemblyName);
+    protected sealed override string Subject => SubjectOf(Source.Projects, SpecAssemblyName);
 
     /// <inheritdoc/>
-    protected override string Header(string directory) => ProjectDiagram.Of(Source.Projects, Indexes(directory));
+    protected sealed override string Header(string directory)
+        => ProjectDiagram.Of(Source.Projects, Indexes(directory), _withSpecProjects);
 
     // The solution the projects are named under, or the spec project where they share no root.
     internal static string SubjectOf(SourceProjects projects, string specAssemblyName)

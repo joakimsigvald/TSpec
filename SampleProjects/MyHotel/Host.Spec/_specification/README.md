@@ -17,5 +17,4 @@ Using Room with RoomCategory = "Standard"
 | [Host](Host.md)                     |    2 |     0 |    4 |
 | [RoomCategories](RoomCategories.md) |    5 |    11 |   19 |
 | [Rooms](Rooms.md)                   |    9 |    13 |   28 |
-| *All*                               | *28* |  *48* | *92* |
 

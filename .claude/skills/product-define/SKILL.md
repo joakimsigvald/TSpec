@@ -19,7 +19,8 @@ description: Define a feature of a product under SampleProjects — the first of
 
 1. Read `CLAUDE.md`, `GLOSSARY.md` and the behaviour specifications: the `_specification/` of every
    `*.Spec` project but `Architecture.Spec`, which states the structure. Each one's `README.md`
-   opens with a description of the project it specifies. Start from those indexes and the section
+   opens with a description of the project it specifies. Only a green run writes it, so where one
+   is missing, run that spec project first. Start from those indexes and the section
    captions: read in full what the feature concerns, and skim or skip the rest.
 2. Ask about the feature until you know exactly what the PO wants: one question at a time, each
    concrete enough to answer in a line. A new term's name is agreed here.

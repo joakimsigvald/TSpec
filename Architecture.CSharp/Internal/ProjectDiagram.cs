@@ -10,8 +10,9 @@ internal static class ProjectDiagram
     // reads on a light background and a dark one alike.
     private const string SpecStyle = "classDef spec fill:none,stroke-dasharray:4 3,opacity:0.8";
 
-    internal static string Of(SourceProjects projects, IReadOnlyDictionary<string, string> indexes)
-        => Flowchart(NodesOf(projects, indexes));
+    internal static string Of(
+        SourceProjects projects, IReadOnlyDictionary<string, string> indexes, bool withSpecProjects = true)
+        => Flowchart(NodesOf(projects, indexes, withSpecProjects));
 
     private static string Flowchart(IReadOnlyList<Node> nodes)
         => $"```mermaid\nflowchart TD\n{string.Concat(LinesOf(nodes).Select(line => $"    {line}\n"))}```";
@@ -31,11 +32,12 @@ internal static class ProjectDiagram
     // A link by URL is followed even at Mermaid's strict security level, which only disables scripted clicks.
     private static IEnumerable<string> Link(Node node) => node.Index is null ? [] : [$"click {node.Id} \"{node.Index}\""];
 
-    private static IReadOnlyList<Node> NodesOf(SourceProjects projects, IReadOnlyDictionary<string, string> indexes)
+    private static IReadOnlyList<Node> NodesOf(
+        SourceProjects projects, IReadOnlyDictionary<string, string> indexes, bool withSpecProjects)
     {
         var graph = projects.Graph;
         var indexOfSpecified = IndexOfSpecified(graph, indexes);
-        return [.. graph.ProjectsButTheSpec
+        return [.. Drawn(graph, withSpecProjects)
             .OrderBy(projects.AsWritten, StringComparer.Ordinal)
             .Select(project => new Node(
                 IdOf(projects, project),
@@ -46,6 +48,9 @@ internal static class ProjectDiagram
                     .Select(reference => IdOf(projects, reference))],
                 indexOfSpecified.GetValueOrDefault(project)))];
     }
+
+    private static IEnumerable<string> Drawn(BuildGraph graph, bool withSpecProjects)
+        => withSpecProjects ? graph.ProjectsButTheSpec : graph.Production;
 
     // A spec project's index is reached from the project it is named for.
     private static Dictionary<string, string> IndexOfSpecified(BuildGraph graph, IReadOnlyDictionary<string, string> indexes)

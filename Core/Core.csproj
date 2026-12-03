@@ -17,14 +17,13 @@
 		<PackageProjectUrl>https://github.com/joakimsigvald/TSpec</PackageProjectUrl>
 		<RepositoryUrl>https://github.com/joakimsigvald/TSpec.git</RepositoryUrl>
 		<RepositoryType>git</RepositoryType>
-		<PackageVersion>5.8.3</PackageVersion>
+		<PackageVersion>5.8.4</PackageVersion>
 		<PackageReadmeFile>README.md</PackageReadmeFile>
 		<PackageLicenseExpression>MIT</PackageLicenseExpression>
 		<PackageIcon>icon.png</PackageIcon>
 		<PackageReleaseNotes>
-			FIXED
-			* The analyzer loads again on SDKs before 10.0.4xx, which refused it with CS9057 since 5.4.1: it is built against Roslyn 4.11 again
-			* Depends on xunit.v3 4.0.0 or later, so a project pinned to an earlier 4.0.x than 4.0.3 restores again (NU1608)
+			CHANGED
+			* The architecture page links a spec project that has a _specification/ folder, even before a run writes its README, so the README can be git-ignored and the page still matches in CI
 		</PackageReleaseNotes>
 		<GenerateDocumentationFile>True</GenerateDocumentationFile>
 		<EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>

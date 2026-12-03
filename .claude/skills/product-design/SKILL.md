@@ -13,7 +13,8 @@ Takes the product and the feature code. Paths are under `SampleProjects/<product
 1. Read `Features/Define/REQUIREMENTS-<code>.md`, unless it is in the conversation already, and
    study the relevant code. `Architecture.Spec/_specification.md` opens with how the projects
    reference each other, and each behaviour specification's `_specification/README.md` with a
-   description of its project. Read `CODING-STANDARD.md` with `CODING-STANDARD-BACKEND.md` or
+   description of its project; where one is missing, run that spec project first, since only a
+   green run writes it. Read `CODING-STANDARD.md` with `CODING-STANDARD-BACKEND.md` or
    `CODING-STANDARD-FRONTEND.md` for each side the feature touches.
 2. Summarise the design in `Features/Design/DESIGN-<code>.md`, so the PO understands how it will be
    built: what parts, what new interactions, any restructuring. No implementation details, and

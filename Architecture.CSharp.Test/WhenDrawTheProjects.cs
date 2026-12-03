@@ -58,6 +58,55 @@ public class WhenDrawTheProjects : Spec
         }), _noIndexes).Does().Contain("    Hotel_Spec[\"Hotel.Spec\"]:::spec\n");
 
     [Fact]
+    public void GivenWithoutSpecProjects_ThenLeaveThemOut()
+        => ProjectDiagram.Of(_hotel, _noIndexes, withSpecProjects: false).Is(
+            """
+            ```mermaid
+            flowchart TD
+                Hotel
+                Contract
+                Entry
+                Hotel --> Entry
+                Entry --> Contract
+                classDef spec fill:none,stroke-dasharray:4 3,opacity:0.8
+            ```
+            """.ReplaceLineEndings("\n"));
+
+    [Fact]
+    public void GivenWithoutSpecProjects_ThenLeaveOutWhatOnlyTheyReference()
+        => ProjectDiagram.Of(new(new()
+        {
+            ["Company.Hotel"] = ["Company.Hotel.Entry", "Other.Query"],
+            ["Company.Hotel.Entry"] = [],
+            ["Company.Hotel.Spec"] = ["Company.Hotel", "Company.Hotel.SpecCommon", "Other.Host", "P:TSpec"],
+            ["Company.Hotel.SpecCommon"] = ["Company.Hotel"],
+            ["Other.Host"] = ["Other.Data", "Other.Query"],
+            ["Other.Data"] = [],
+            ["Other.Query"] = [],
+        }, spec: "Company.Hotel.Architecture.Spec"), _noIndexes, withSpecProjects: false).Is(
+            """
+            ```mermaid
+            flowchart TD
+                Hotel
+                _Other_Query["/Other.Query"]
+                Entry
+                Hotel --> Entry
+                Hotel --> _Other_Query
+                classDef spec fill:none,stroke-dasharray:4 3,opacity:0.8
+            ```
+            """.ReplaceLineEndings("\n"));
+
+    [Fact]
+    public void GivenWithoutSpecProjects_ThenKeepAProjectNothingReferences()
+        => ProjectDiagram.Of(new(new()
+        {
+            ["Company.Hotel"] = [],
+            ["Company.Hotel.Spec"] = ["Company.Hotel", "P:TSpec"],
+            ["Company.Hotel.Tools"] = [],
+        }, spec: "Company.Hotel.Architecture.Spec"), _noIndexes, withSpecProjects: false)
+            .Does().Contain("    Tools\n");
+
+    [Fact]
     public void ThenNameTheSubjectAfterTheRoot()
         => ArchitectureDocument.SubjectOf(_hotel, "Company.Hotel.Architecture.Spec").Is("Hotel");
 

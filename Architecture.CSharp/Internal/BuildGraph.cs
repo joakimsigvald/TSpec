@@ -37,6 +37,14 @@ internal sealed class BuildGraph(IReadOnlyDictionary<string, IReadOnlyList<strin
     // A spec project reaches TSpec, directly or through a project its specs share.
     internal bool IsSpecProject(string project) => ReachedFrom(project).Contains($"{Package}TSpec");
 
+    // The projects the specs are written for, those nothing references, and what they reach: not a project only
+    // spec projects bring in, such as another solution's host that prepares test data.
+    internal IEnumerable<string> Production
+        => ProductionStarts
+            .SelectMany(start => ReachedFrom(start).Append(start))
+            .Where(project => !IsPackage(project))
+            .Distinct();
+
     // A spec project is named for the project it specifies and references it: MyHotel.Spec for MyHotel.
     internal bool TryGetTheProjectItsNameExtends(string project, [NotNullWhen(true)] out string? extended)
     {
@@ -61,6 +69,17 @@ internal sealed class BuildGraph(IReadOnlyDictionary<string, IReadOnlyList<strin
                     pending.Push(next);
         return reached;
     }
+
+    private IEnumerable<string> ProductionStarts
+        => ProjectsButTheSpec.Where(project => !IsSpecProject(project) && (IsSpecified(project) || !IsReferenced(project)));
+
+    private bool IsSpecified(string project)
+        => ReferencersOf(project).Any(referencer => IsSpecProject(referencer) && IsToTheProjectItsNameExtends((referencer, project)));
+
+    private bool IsReferenced(string project) => ReferencersOf(project).Any();
+
+    private IEnumerable<string> ReferencersOf(string project)
+        => ProjectsButTheSpec.Where(other => ReferencesOf(other).Contains(project));
 
     // A spec project must reference the project it specifies directly, even when a shared spec project reaches it too.
     private static bool IsToTheProjectItsNameExtends((string From, string To) reference)
